@@ -1,0 +1,17 @@
+# Render Blueprint. Free web services have NO persistent disk, so use a database (DATABASE_URL)
+# — e.g. a free Supabase/Neon Postgres — or add a paid Disk mounted at /app/storage.
+services:
+  - type: web
+    name: mansury-md
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        sync: false          # paste your Postgres connection string in the Render dashboard
+      - key: PAIR_KEY
+        sync: false          # a password for the pairing page (recommended)
+      - key: BOT_NAME
+        value: MANSURY-MD
+      - key: TIMEZONE
+        value: Africa/Dar_es_Salaam
